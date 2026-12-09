@@ -26,25 +26,28 @@ Aditya University, Department of AIML
 
 ## Project structure
     public/index.html   Website (all pages, single file)
-    server.js           Backend API: accounts, jobs, applications
+    app.py              Backend API in Python (Flask)
+    requirements.txt    Python packages
     docs/               Project document and presentation
     .env.example        Settings template (copy to .env)
 
 ## Run
 Website only: open `public/index.html` in a browser.
 
-With backend (Node.js 18+ and MongoDB):
+With backend (Python 3.10+ and MongoDB):
 
-    npm install
-    cp .env.example .env     # set a long random JWT_SECRET
-    npm start
+    python -m venv .venv
+    .venv\Scripts\activate          # Windows (Mac/Linux: source .venv/bin/activate)
+    pip install -r requirements.txt
+    copy .env.example .env         # Mac/Linux: cp .env.example .env, then set JWT_SECRET
+    python app.py
 
-Open http://localhost:5000
+Open http://localhost:5000. The website then uses `public/api.js` to register, log in, post openings and apply through the backend.
 
 ## Status (honest)
 - The website works. Profile, progress, challenges and portfolio are stored in the browser only.
 - The AI features (interview, assistant, role suggestions, challenge drafting, offer checker) run only on the published Claude page, not from this repository copy.
-- The backend is starter code and is not yet connected to the website.
+- Connected locally: when you run `python app.py`, `public/api.js` links the website to the backend for accounts, openings and applications. The published Claude page cannot reach your backend.
 - The resume score and skill matching are rule-based, not trained models.
 
 ## Next steps
